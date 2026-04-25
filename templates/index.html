@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OMS - Database Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container" style="max-width: 1400px; margin: 0 auto; padding: 20px;">
+        <!-- Header -->
+        <header style="margin-bottom: 30px; text-align: center;">
+            <h1 style="color: #dc2626; font-size: 42px; margin-bottom: 10px;">OMS</h1>
+            <p style="color: #aaa; font-size: 14px;">Order Management System - Database Query Editor</p>
+        </header>
+
+        <div style="display: flex; gap: 20px; height: calc(100vh - 180px);">
+            <!-- Sidebar - Tables -->
+            <aside style="width: 30%; overflow-y: auto; padding-right: 10px; display: flex; flex-direction: column; min-height: 100%;">
+                <h2 style="font-size: 18px; margin-bottom: 15px; color: #dc2626;">Database Tables</h2>
+                <div id="sidebar" style="display: flex; flex-direction: column; gap: 8px; flex: 1;">
+                    <!-- Tables will be populated by JavaScript -->
+                </div>
+            </aside>
+
+            <!-- Main Editor -->
+            <main style="width: 70%; display: flex; flex-direction: column;">
+                <div class="oms-card" style="padding: 20px; display: flex; flex-direction: column; height: 100%; gap: 15px;">
+                    <!-- Editor -->
+                    <div class="editor-section" style="flex: 1; display: flex; flex-direction: column;">
+                        <label style="font-size: 14px; color: #aaa; margin-bottom: 8px;">SQL Query Editor</label>
+                        <textarea id="editor" class="query-editor" placeholder="Write your SQL query here..."></textarea>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="buttons-group">
+                        <button onclick="runQuery()" title="Execute the SQL query">EXECUTE</button>
+                        <button onclick="saveQuery()" class="secondary" title="Save query as .sql or .txt">SAVE (.sql / .txt)</button>
+                        <button onclick="document.getElementById('fileInput').click()" class="secondary" title="Upload a .sql or .txt file">UPLOAD QUERY</button>
+                        <button onclick="clearEditor()" class="secondary" title="Clear the editor">CLEAR</button>
+                    </div>
+                    <input type="file" id="fileInput" accept=".sql,.txt" style="display: none;" onchange="uploadQuery(event)">
+
+                    <!-- Results -->
+                    <div id="resultArea" class="hidden" style="flex: 1; overflow: auto; margin-top: 15px;">
+                        <label style="font-size: 14px; color: #aaa; margin-bottom: 8px;">Results</label>
+                        <div class="results-container">
+                            <table id="resTable" class="results-table">
+                                <!-- Results will be populated here -->
+                            </table>
+                        </div>
+                        <div class="download-buttons" id="downloadButtons">
+                            <button onclick="downloadAsCSV()" title="Download results as CSV">📥 CSV</button>
+                            <button onclick="downloadAsImage()" title="Download results as PNG">📥 PNG</button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- YouTube Style Toast Notification -->
+    <div id="toast">
+        <div class="toast-content">
+            <span id="tMsg"></span>
+            <button class="close-btn" onclick="closeToast()">✕</button>
+        </div>
+        <div id="pBar" class="progress-line"></div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
