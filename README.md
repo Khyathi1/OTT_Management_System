@@ -66,6 +66,7 @@ pip install flask faker
 ```
 
 ### 3. Start the Flask Server
+Use the main folder"OMS" to run this command
 ```bash
 python app.py
 ```
